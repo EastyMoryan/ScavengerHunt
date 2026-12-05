@@ -103,18 +103,6 @@ body {
   font-size: 1.05rem;
 }
 
-.progress {
-  display: inline-block;
-  margin: 1.35rem 0 0;
-  padding: 0.35rem 0.85rem;
-  border: 1px solid rgba(226, 177, 90, 0.35);
-  border-radius: 999px;
-  color: var(--lantern);
-  font-size: 0.9rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-}
-
 main {
   position: relative;
   z-index: 1;

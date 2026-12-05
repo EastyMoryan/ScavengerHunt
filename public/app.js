@@ -6,7 +6,6 @@ const listEl = document.getElementById("clue-list");
 const template = document.getElementById("clue-template");
 const titleEl = document.getElementById("hunt-title");
 const subtitleEl = document.getElementById("hunt-subtitle");
-const progressEl = document.getElementById("progress");
 const expandAllBtn = document.getElementById("expand-all");
 const showCurrentBtn = document.getElementById("show-current");
 const resetProgressBtn = document.getElementById("reset-progress");
@@ -60,15 +59,6 @@ function saveProgress() {
   );
 }
 
-function updateProgress() {
-  const revealed = progress.texts.size;
-  if (progress.finale) {
-    progressEl.textContent = `${revealed} / ${clueCount} clues · finale unlocked`;
-  } else {
-    progressEl.textContent = `${revealed} / ${clueCount} clues unlocked`;
-  }
-}
-
 /** Active step: first clue with text whose code hasn’t been entered yet. */
 function getCurrentClueId() {
   for (let id = 1; id <= clueCount; id += 1) {
@@ -93,7 +83,9 @@ function setViewMode(mode, { scroll = false } = {}) {
     const node = cardNodes.get(id);
     if (!node) continue;
 
-    const hidden = mode === "current" && id !== currentId;
+    // Never show future locked cards (no text yet) — blocks UI guessing ahead.
+    const isFuture = !progress.texts.has(id);
+    const hidden = isFuture || (mode === "current" && id !== currentId);
     node.classList.toggle("is-hidden", hidden);
     node.classList.toggle("is-current", id === currentId);
   }
@@ -221,7 +213,6 @@ function applyCardState(id) {
 function revealText(id, text) {
   progress.texts.set(id, text);
   saveProgress();
-  updateProgress();
   applyCardState(id);
 }
 
@@ -234,7 +225,6 @@ function markCodeUsed(id) {
 function revealFinale(text) {
   progress.finale = text;
   saveProgress();
-  updateProgress();
   applyCardState(clueCount);
 }
 
@@ -310,7 +300,6 @@ function renderAll() {
   for (let id = 1; id <= clueCount; id += 1) {
     applyCardState(id);
   }
-  updateProgress();
   setViewMode(viewMode);
 }
 
