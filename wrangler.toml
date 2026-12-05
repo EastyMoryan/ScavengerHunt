@@ -1,3 +1,6 @@
 name = "scavenger-hunt"
 compatibility_date = "2024-12-01"
-pages_build_output_dir = "public"
+
+# Static site for Workers deploy (`npx wrangler deploy`)
+[assets]
+directory = "./public"

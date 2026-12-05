@@ -36,18 +36,16 @@ npm run deploy
 
 That creates/updates the `scavenger-hunt` Pages project and prints the live URL.
 
-### Git-connected deploy (optional)
+### Git-connected deploy (Workers Builds UI)
 
-Connect the GitHub repo in the Cloudflare dashboard. Because `clues.source.json` is gitignored, use one of these:
-
-1. **Commit encrypted output** — run `npm run build` locally, commit `public/clues.enc.json`, and set Cloudflare build to `exit 0` (or leave build empty) with output directory `public`.
-2. **Private repo with source committed** — stop gitignoring `clues.source.json`, then use:
+Connect the GitHub repo in the Cloudflare dashboard. Because `clues.source.json` is gitignored, commit `public/clues.enc.json` (already in the repo after `npm run build`) and use these settings:
 
 | Setting | Value |
 | --- | --- |
-| Build command | `npm run build` |
-| Build output directory | `public` |
-| Root | repository root |
+| Build command | *(leave empty)* |
+| Deploy command | `npx wrangler deploy` |
+
+`wrangler.toml` points `[assets].directory` at `./public`, so that deploy command uploads the static site. No “build output directory” field is needed in this UI.
 
 **Important:** Do not put `clues.source.json` in `public/`. Only `clues.enc.json` (ciphertext) should be public.
 

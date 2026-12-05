@@ -8,7 +8,8 @@
     "build": "node scripts/encrypt.mjs",
     "dev": "wrangler pages dev public",
     "deploy": "npm run build && wrangler pages deploy public --project-name=scavenger-hunt",
-    "deploy:prod": "npm run build && wrangler pages deploy public --project-name=scavenger-hunt --branch=main"
+    "deploy:prod": "npm run build && wrangler pages deploy public --project-name=scavenger-hunt --branch=main",
+    "pages:deploy": "wrangler pages deploy public"
   },
   "devDependencies": {
     "wrangler": "^4.171.0"
