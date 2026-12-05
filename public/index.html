@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Unlock each code to reveal the next scavenger hunt clue." />
+    <title>The Hunt</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <header class="hero">
+      <p class="brand">Scavenger Hunt</p>
+      <h1 id="hunt-title">The Hunt</h1>
+      <p id="hunt-subtitle" class="lede">Enter each code to unlock the next clue.</p>
+      <p class="progress" id="progress" aria-live="polite">0 / 20 unlocked</p>
+    </header>
+
+    <main>
+      <ol id="clue-list" class="clue-list"></ol>
+    </main>
+
+    <footer class="site-footer">
+      <p>Codes are case-sensitive. Progress is saved on this device.</p>
+    </footer>
+
+    <template id="clue-template">
+      <li class="clue" data-id="">
+        <div class="clue-head">
+          <span class="clue-number"></span>
+          <span class="clue-status">Locked</span>
+        </div>
+        <form class="clue-form">
+          <input
+            class="code-input"
+            type="text"
+            name="code"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Enter code"
+            required
+            aria-label="Code"
+          />
+          <button type="submit">Unlock</button>
+        </form>
+        <p class="clue-feedback" role="status" hidden></p>
+        <p class="clue-text" hidden></p>
+      </li>
+    </template>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

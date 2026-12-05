@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+.dev.vars
+.DS_Store
+Thumbs.db
+
+# Plaintext clues — keep these out of public deploys and prefer not committing real answers
+clues.source.json

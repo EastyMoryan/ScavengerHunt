@@ -1,0 +1,19 @@
+{
+  "name": "scavenger-hunt",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Encrypted scavenger hunt for Cloudflare Pages",
+  "scripts": {
+    "encrypt": "node scripts/encrypt.mjs",
+    "build": "node scripts/encrypt.mjs",
+    "dev": "wrangler pages dev public",
+    "deploy": "npm run build && wrangler pages deploy public --project-name=scavenger-hunt",
+    "deploy:prod": "npm run build && wrangler pages deploy public --project-name=scavenger-hunt --branch=main"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

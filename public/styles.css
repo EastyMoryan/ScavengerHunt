@@ -1,0 +1,308 @@
+:root {
+  --ink: #1a2418;
+  --moss: #2f4a34;
+  --pine: #1e3324;
+  --leaf: #6f9b6a;
+  --lantern: #e2b15a;
+  --lantern-deep: #c4892e;
+  --mist: #d7e2d2;
+  --paper: #eef3ea;
+  --locked: rgba(26, 36, 24, 0.55);
+  --danger: #a33b2c;
+  --success: #2f6b3c;
+  --radius: 14px;
+  --shadow: 0 18px 40px rgba(12, 20, 12, 0.28);
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Outfit", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--font-body);
+  background:
+    radial-gradient(1200px 700px at 10% -10%, rgba(226, 177, 90, 0.22), transparent 55%),
+    radial-gradient(900px 600px at 100% 0%, rgba(111, 155, 106, 0.28), transparent 50%),
+    linear-gradient(165deg, #102016 0%, #1c3022 42%, #243a29 100%);
+  line-height: 1.5;
+}
+
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.04) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.035) 0 1px, transparent 1.5px);
+  background-size: 48px 48px, 36px 36px;
+  opacity: 0.7;
+  animation: drift 28s linear infinite;
+}
+
+@keyframes drift {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 48px 36px, -36px 24px;
+  }
+}
+
+.hero {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 8vw, 5rem) 1.25rem 1.5rem;
+  text-align: center;
+  color: var(--paper);
+  animation: rise 0.8s ease-out both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.brand {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 8vw, 4.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--lantern);
+  text-shadow: 0 2px 24px rgba(226, 177, 90, 0.25);
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3.5vw, 1.85rem);
+  font-weight: 500;
+  color: var(--mist);
+}
+
+.lede {
+  margin: 0.85rem auto 0;
+  max-width: 34ch;
+  color: rgba(238, 243, 234, 0.78);
+  font-size: 1.05rem;
+}
+
+.progress {
+  display: inline-block;
+  margin: 1.35rem 0 0;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgba(226, 177, 90, 0.35);
+  border-radius: 999px;
+  color: var(--lantern);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+}
+
+.clue-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.clue {
+  background: linear-gradient(180deg, rgba(238, 243, 234, 0.97), rgba(231, 238, 226, 0.94));
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem 1.1rem 1.15rem;
+  transform-origin: center top;
+  animation: rise 0.55s ease-out both;
+}
+
+.clue:nth-child(odd) {
+  animation-delay: 0.04s;
+}
+
+.clue:nth-child(even) {
+  animation-delay: 0.08s;
+}
+
+.clue.is-unlocked {
+  border-color: rgba(47, 107, 60, 0.35);
+  box-shadow:
+    var(--shadow),
+    inset 0 0 0 1px rgba(47, 107, 60, 0.12);
+}
+
+.clue-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.clue-number {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--pine);
+}
+
+.clue-status {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--locked);
+}
+
+.clue.is-unlocked .clue-status {
+  color: var(--success);
+}
+
+.clue-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.55rem;
+}
+
+.clue.is-unlocked .clue-form {
+  display: none;
+}
+
+.code-input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid rgba(30, 51, 36, 0.2);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.code-input:focus {
+  outline: none;
+  border-color: var(--lantern-deep);
+  box-shadow: 0 0 0 3px rgba(226, 177, 90, 0.28);
+}
+
+.clue-form button {
+  padding: 0.7rem 1.05rem;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--lantern), var(--lantern-deep));
+  color: #1a160c;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.clue-form button:hover {
+  filter: brightness(1.05);
+}
+
+.clue-form button:active {
+  transform: translateY(1px);
+}
+
+.clue-form button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.clue-feedback {
+  margin: 0.65rem 0 0;
+  font-size: 0.92rem;
+  color: var(--danger);
+}
+
+.clue-feedback.is-ok {
+  color: var(--success);
+}
+
+.clue-text {
+  margin: 0.15rem 0 0;
+  padding: 0.85rem 0.95rem;
+  border-left: 3px solid var(--lantern-deep);
+  background: rgba(47, 74, 52, 0.06);
+  border-radius: 0 10px 10px 0;
+  color: var(--pine);
+  font-size: 1.05rem;
+  white-space: pre-wrap;
+  animation: reveal 0.45s ease-out both;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.site-footer {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 1.25rem 2.5rem;
+  text-align: center;
+  color: rgba(238, 243, 234, 0.55);
+  font-size: 0.88rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 480px) {
+  .clue-form {
+    grid-template-columns: 1fr;
+  }
+
+  .clue-form button {
+    width: 100%;
+  }
+}
