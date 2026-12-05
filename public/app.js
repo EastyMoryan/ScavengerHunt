@@ -9,6 +9,7 @@ const subtitleEl = document.getElementById("hunt-subtitle");
 const progressEl = document.getElementById("progress");
 const expandAllBtn = document.getElementById("expand-all");
 const showCurrentBtn = document.getElementById("show-current");
+const resetProgressBtn = document.getElementById("reset-progress");
 
 /** @type {{ texts: Map<number, string>, codesUsed: Set<number>, finale: string | null }} */
 let progress = loadProgress();
@@ -319,6 +320,15 @@ expandAllBtn.addEventListener("click", () => {
 
 showCurrentBtn.addEventListener("click", () => {
   setViewMode("current", { scroll: true });
+});
+
+resetProgressBtn.addEventListener("click", () => {
+  const ok = window.confirm(
+    "Clear all unlocked clues on this device and start over?"
+  );
+  if (!ok) return;
+  localStorage.removeItem(STORAGE_KEY);
+  window.location.reload();
 });
 
 async function init() {
