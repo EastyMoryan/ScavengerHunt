@@ -7,6 +7,8 @@ const template = document.getElementById("clue-template");
 const titleEl = document.getElementById("hunt-title");
 const subtitleEl = document.getElementById("hunt-subtitle");
 const progressEl = document.getElementById("progress");
+const expandAllBtn = document.getElementById("expand-all");
+const showCurrentBtn = document.getElementById("show-current");
 
 /** @type {{ texts: Map<number, string>, codesUsed: Set<number>, finale: string | null }} */
 let progress = loadProgress();
@@ -19,6 +21,8 @@ let kdfConfig = {
 };
 /** @type {Map<number, HTMLElement>} */
 const cardNodes = new Map();
+/** @type {"all" | "current"} */
+let viewMode = "current";
 
 function loadProgress() {
   try {
@@ -61,6 +65,43 @@ function updateProgress() {
     progressEl.textContent = `${revealed} / ${CLUE_COUNT} clues · finale unlocked`;
   } else {
     progressEl.textContent = `${revealed} / ${CLUE_COUNT} clues unlocked`;
+  }
+}
+
+/** Active step: first clue with text whose code hasn’t been entered yet. */
+function getCurrentClueId() {
+  for (let id = 1; id <= CLUE_COUNT; id += 1) {
+    if (progress.texts.has(id) && !progress.codesUsed.has(id)) {
+      return id;
+    }
+  }
+  if (progress.finale || progress.codesUsed.has(CLUE_COUNT)) {
+    return CLUE_COUNT;
+  }
+  return 1;
+}
+
+function setViewMode(mode, { scroll = false } = {}) {
+  viewMode = mode;
+  const currentId = getCurrentClueId();
+
+  expandAllBtn.classList.toggle("is-active", mode === "all");
+  showCurrentBtn.classList.toggle("is-active", mode === "current");
+
+  for (let id = 1; id <= CLUE_COUNT; id += 1) {
+    const node = cardNodes.get(id);
+    if (!node) continue;
+
+    const hidden = mode === "current" && id !== currentId;
+    node.classList.toggle("is-hidden", hidden);
+    node.classList.toggle("is-current", id === currentId);
+  }
+
+  if (scroll) {
+    cardNodes.get(currentId)?.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest",
+    });
   }
 }
 
@@ -237,14 +278,12 @@ function renderClue(id) {
       if (payload.unlocksId === FINALE_ID) {
         revealFinale(text);
         setFeedback(feedback, "Finale unlocked!", true);
+        setViewMode(viewMode, { scroll: viewMode === "current" });
       } else {
         const nextId = Number(payload.unlocksId);
         revealText(nextId, text);
         setFeedback(feedback, `Unlocked #${nextId}.`, true);
-        cardNodes.get(nextId)?.scrollIntoView({
-          behavior: "smooth",
-          block: "nearest",
-        });
+        setViewMode(viewMode, { scroll: true });
       }
 
       input.value = "";
@@ -271,7 +310,16 @@ function renderAll() {
     applyCardState(id);
   }
   updateProgress();
+  setViewMode(viewMode);
 }
+
+expandAllBtn.addEventListener("click", () => {
+  setViewMode("all");
+});
+
+showCurrentBtn.addEventListener("click", () => {
+  setViewMode("current", { scroll: true });
+});
 
 async function init() {
   try {

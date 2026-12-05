@@ -137,7 +137,7 @@ encryptedClues.push({
 });
 
 const output = {
-  title: source.title || "The Hunt",
+  title: source.title || "Ritualistic Hunt",
   subtitle: source.subtitle || "Enter each code to unlock the next clue.",
   startingClue: String(byId.get(1).text),
   kdf: {

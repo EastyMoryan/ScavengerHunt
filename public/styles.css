@@ -32,9 +32,13 @@ body {
   color: var(--ink);
   font-family: var(--font-body);
   background:
-    radial-gradient(1200px 700px at 10% -10%, rgba(226, 177, 90, 0.22), transparent 55%),
-    radial-gradient(900px 600px at 100% 0%, rgba(111, 155, 106, 0.28), transparent 50%),
-    linear-gradient(165deg, #102016 0%, #1c3022 42%, #243a29 100%);
+    linear-gradient(
+      165deg,
+      rgba(6, 10, 16, 0.78) 0%,
+      rgba(8, 14, 22, 0.72) 40%,
+      rgba(6, 12, 18, 0.82) 100%
+    ),
+    url("./RitualBackground.jpeg") center top / cover no-repeat fixed;
   line-height: 1.5;
 }
 
@@ -46,7 +50,7 @@ body {
     radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.04) 0 1px, transparent 1.5px),
     radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.035) 0 1px, transparent 1.5px);
   background-size: 48px 48px, 36px 36px;
-  opacity: 0.7;
+  opacity: 0.35;
   animation: drift 28s linear infinite;
 }
 
@@ -92,14 +96,6 @@ body {
   text-shadow: 0 2px 24px rgba(226, 177, 90, 0.25);
 }
 
-.hero h1 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, 3.5vw, 1.85rem);
-  font-weight: 500;
-  color: var(--mist);
-}
-
 .lede {
   margin: 0.85rem auto 0;
   max-width: 34ch;
@@ -127,6 +123,41 @@ main {
   padding: 0 1.25rem 3rem;
 }
 
+.view-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 0 0 1rem;
+}
+
+.view-btn {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgba(226, 177, 90, 0.4);
+  border-radius: 999px;
+  background: rgba(16, 32, 22, 0.45);
+  color: var(--mist);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.view-btn:hover {
+  border-color: rgba(226, 177, 90, 0.75);
+  color: var(--paper);
+}
+
+.view-btn.is-active {
+  background: linear-gradient(180deg, rgba(226, 177, 90, 0.95), rgba(196, 137, 46, 0.92));
+  border-color: transparent;
+  color: #1a160c;
+}
+
 .clue-list {
   list-style: none;
   margin: 0;
@@ -143,6 +174,15 @@ main {
   padding: 1rem 1.1rem 1.15rem;
   transform-origin: center top;
   animation: rise 0.55s ease-out both;
+}
+
+.clue.is-hidden {
+  display: none;
+}
+
+.clue.is-current {
+  outline: 2px solid rgba(226, 177, 90, 0.55);
+  outline-offset: 2px;
 }
 
 .clue:nth-child(odd) {
