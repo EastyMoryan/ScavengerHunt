@@ -153,7 +153,8 @@ main {
   animation-delay: 0.08s;
 }
 
-.clue.is-unlocked {
+.clue.has-text,
+.clue.has-finale {
   border-color: rgba(47, 107, 60, 0.35);
   box-shadow:
     var(--shadow),
@@ -183,7 +184,9 @@ main {
   color: var(--locked);
 }
 
-.clue.is-unlocked .clue-status {
+.clue.has-text .clue-status,
+.clue.has-finale .clue-status,
+.clue.is-code-used .clue-status {
   color: var(--success);
 }
 
@@ -193,7 +196,7 @@ main {
   gap: 0.55rem;
 }
 
-.clue.is-unlocked .clue-form {
+.clue.is-code-used .clue-form {
   display: none;
 }
 
@@ -251,7 +254,8 @@ main {
   color: var(--success);
 }
 
-.clue-text {
+.clue-text,
+.clue-finale {
   margin: 0.15rem 0 0;
   padding: 0.85rem 0.95rem;
   border-left: 3px solid var(--lantern-deep);
@@ -261,6 +265,17 @@ main {
   font-size: 1.05rem;
   white-space: pre-wrap;
   animation: reveal 0.45s ease-out both;
+}
+
+.clue-finale {
+  border-left-color: var(--lantern);
+  background: rgba(226, 177, 90, 0.16);
+  font-weight: 500;
+}
+
+.clue-text + .clue-form,
+.clue-finale {
+  margin-top: 0.75rem;
 }
 
 @keyframes reveal {

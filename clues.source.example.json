@@ -1,10 +1,11 @@
 {
   "title": "The Hunt",
-  "subtitle": "Enter each code to unlock the next clue.",
+  "subtitle": "Each code unlocks the next clue.",
+  "finale": "You found them all — claim your prize!",
   "clues": [
-    { "id": 1, "code": "START-HERE", "text": "Replace this with clue #1." },
-    { "id": 2, "code": "CODE-TWO", "text": "Replace this with clue #2." },
-    { "id": 3, "code": "CODE-THREE", "text": "Replace this with clue #3." },
+    { "id": 1, "code": "START-HERE", "text": "Clue text for #1 (visible at the start)." },
+    { "id": 2, "code": "CODE-TWO", "text": "Clue text for #2 (unlocked by entering #1’s code)." },
+    { "id": 3, "code": "CODE-THREE", "text": "Clue text for #3 (unlocked by entering #2’s code)." },
     { "id": 4, "code": "CODE-FOUR", "text": "Replace this with clue #4." },
     { "id": 5, "code": "CODE-FIVE", "text": "Replace this with clue #5." },
     { "id": 6, "code": "CODE-SIX", "text": "Replace this with clue #6." },
@@ -21,6 +22,6 @@
     { "id": 17, "code": "CODE-SEVENTEEN", "text": "Replace this with clue #17." },
     { "id": 18, "code": "CODE-EIGHTEEN", "text": "Replace this with clue #18." },
     { "id": 19, "code": "CODE-NINETEEN", "text": "Replace this with clue #19." },
-    { "id": 20, "code": "CODE-TWENTY", "text": "Replace this with clue #20 — the final find." }
+    { "id": 20, "code": "CODE-TWENTY", "text": "Replace this with clue #20." }
   ]
 }

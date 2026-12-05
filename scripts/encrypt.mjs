@@ -13,15 +13,21 @@ const outPath = join(root, "public", "clues.enc.json");
 const PBKDF2_ITERATIONS = 210_000;
 const SALT_BYTES = 16;
 const IV_BYTES = 12;
+const CLUE_COUNT = 20;
 
 function toBase64(buffer) {
   return Buffer.from(buffer).toString("base64");
 }
 
+/** Lowercase and strip all whitespace; keep punctuation. */
+function normalizeCode(code) {
+  return String(code).replace(/\s+/g, "").toLowerCase();
+}
+
 async function deriveKey(code, salt) {
   const material = await crypto.subtle.importKey(
     "raw",
-    new TextEncoder().encode(code.trim()),
+    new TextEncoder().encode(normalizeCode(code)),
     "PBKDF2",
     false,
     ["deriveKey"]
@@ -41,7 +47,7 @@ async function deriveKey(code, salt) {
   );
 }
 
-async function encryptClue(code, text) {
+async function encryptText(code, text) {
   const salt = crypto.getRandomValues(new Uint8Array(SALT_BYTES));
   const iv = crypto.getRandomValues(new Uint8Array(IV_BYTES));
   const key = await deriveKey(code, salt);
@@ -71,37 +77,69 @@ async function loadSource() {
 
 const source = await loadSource();
 
-if (!Array.isArray(source.clues) || source.clues.length !== 20) {
-  throw new Error("clues.source.json must contain exactly 20 clues.");
+if (!Array.isArray(source.clues) || source.clues.length !== CLUE_COUNT) {
+  throw new Error(`clues.source.json must contain exactly ${CLUE_COUNT} clues.`);
 }
 
-const ids = new Set();
-const encryptedClues = [];
-
+const byId = new Map();
 for (const clue of source.clues) {
-  if (!Number.isInteger(clue.id) || clue.id < 1 || clue.id > 20) {
+  if (!Number.isInteger(clue.id) || clue.id < 1 || clue.id > CLUE_COUNT) {
     throw new Error(`Invalid clue id: ${clue.id}`);
   }
-  if (ids.has(clue.id)) {
+  if (byId.has(clue.id)) {
     throw new Error(`Duplicate clue id: ${clue.id}`);
   }
-  if (!clue.code || !String(clue.code).trim()) {
+  if (!clue.code || !normalizeCode(clue.code)) {
     throw new Error(`Clue #${clue.id} is missing a code.`);
   }
   if (!clue.text || !String(clue.text).trim()) {
     throw new Error(`Clue #${clue.id} is missing text.`);
   }
-
-  ids.add(clue.id);
-  const payload = await encryptClue(String(clue.code), String(clue.text));
-  encryptedClues.push({ id: clue.id, ...payload });
+  byId.set(clue.id, clue);
 }
 
-encryptedClues.sort((a, b) => a.id - b.id);
+for (let id = 1; id <= CLUE_COUNT; id += 1) {
+  if (!byId.has(id)) {
+    throw new Error(`Missing clue id: ${id}`);
+  }
+}
+
+const finale =
+  (source.finale && String(source.finale).trim()) ||
+  "You found them all — claim your prize!";
+
+/**
+ * Chain model:
+ * - text for #N is the clue for #N (shown on card #N)
+ * - #1 text starts visible (plaintext)
+ * - entering code for #N unlocks text for #(N+1)
+ * - entering code for #20 unlocks finale
+ */
+const encryptedClues = [];
+
+for (let id = 1; id < CLUE_COUNT; id += 1) {
+  const current = byId.get(id);
+  const next = byId.get(id + 1);
+  const payload = await encryptText(current.code, String(next.text));
+  encryptedClues.push({
+    id,
+    unlocksId: id + 1,
+    ...payload,
+  });
+}
+
+const last = byId.get(CLUE_COUNT);
+const finalePayload = await encryptText(last.code, finale);
+encryptedClues.push({
+  id: CLUE_COUNT,
+  unlocksId: "finale",
+  ...finalePayload,
+});
 
 const output = {
   title: source.title || "The Hunt",
   subtitle: source.subtitle || "Enter each code to unlock the next clue.",
+  startingClue: String(byId.get(1).text),
   kdf: {
     name: "PBKDF2",
     hash: "SHA-256",
@@ -111,4 +149,6 @@ const output = {
 };
 
 await writeFile(outPath, `${JSON.stringify(output, null, 2)}\n`, "utf8");
-console.log(`Encrypted ${encryptedClues.length} clues → public/clues.enc.json`);
+console.log(
+  `Encrypted chain: #1 starts open; each code unlocks the next clue → public/clues.enc.json`
+);

@@ -28,7 +28,7 @@
     </main>
 
     <footer class="site-footer">
-      <p>Codes are case-sensitive. Progress is saved on this device.</p>
+      <p>Codes ignore case and spaces. Progress is saved on this device.</p>
     </footer>
 
     <template id="clue-template">
@@ -37,6 +37,7 @@
           <span class="clue-number"></span>
           <span class="clue-status">Locked</span>
         </div>
+        <p class="clue-text" hidden></p>
         <form class="clue-form">
           <input
             class="code-input"
@@ -48,10 +49,9 @@
             required
             aria-label="Code"
           />
-          <button type="submit">Unlock</button>
+          <button type="submit">Unlock next</button>
         </form>
         <p class="clue-feedback" role="status" hidden></p>
-        <p class="clue-text" hidden></p>
       </li>
     </template>
 

@@ -1,14 +1,16 @@
 # Scavenger Hunt (Cloudflare Pages)
 
-A static 20-clue scavenger hunt. Each clue is **AES-256-GCM encrypted** with a code. Only ciphertext ships in the deployed site, so reading the page source won’t reveal the clues.
+A static 20-clue scavenger hunt. Clue text is **AES-256-GCM encrypted** so reading the page source won’t reveal later clues.
 
 ## How it works
 
 1. Edit plaintext clues and codes in `clues.source.json` (gitignored; start from `clues.source.example.json`).
-2. Run `npm run build` — this encrypts every clue into `public/clues.enc.json`.
-3. Deploy the `public/` folder to Cloudflare Pages.
+2. Run `npm run build` — this encrypts the chain into `public/clues.enc.json`.
+3. Deploy the `public/` folder to Cloudflare.
 
-On the page, each `#1`–`#20` has a code box. The correct code derives a key (PBKDF2, 210k iterations) and decrypts that clue in the browser. Unlocked clues stay saved in `localStorage`.
+**Chain:** `#1`’s text starts visible. Entering the code for `#N` unlocks the text for `#N+1`. Entering `#20`’s code unlocks the `finale`. So the `text` next to `CODE-TWO` is the clue for `#2`; entering `CODE-TWO` reveals `#3`’s text.
+
+Unlocked progress is saved in `localStorage`.
 
 ## Local setup
 
@@ -57,12 +59,13 @@ In `clues.source.json`:
 {
   "title": "Your Hunt Name",
   "subtitle": "Short instructions",
+  "finale": "Prize message after the last code",
   "clues": [
-    { "id": 1, "code": "YOUR-CODE", "text": "Where to look next…" }
+    { "id": 1, "code": "YOUR-CODE", "text": "Clue text for this number…" }
   ]
 }
 ```
 
-Use 20 clues with ids `1`–`20`. Codes are case-sensitive and trimmed only at the ends.
+Use 20 clues with ids `1`–`20`. Each `text` belongs to that clue number. Codes are case-insensitive; all whitespace is stripped (punctuation is kept).
 
 After changing clues, rebuild so `public/clues.enc.json` updates. Players may need to clear site data if an old unlock was cached for a rewritten clue.

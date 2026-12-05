@@ -1,5 +1,6 @@
-const STORAGE_KEY = "scavenger-hunt-unlocked-v1";
+const STORAGE_KEY = "scavenger-hunt-progress-v2";
 const CLUE_COUNT = 20;
+const FINALE_ID = "finale";
 
 const listEl = document.getElementById("clue-list");
 const template = document.getElementById("clue-template");
@@ -7,8 +8,8 @@ const titleEl = document.getElementById("hunt-title");
 const subtitleEl = document.getElementById("hunt-subtitle");
 const progressEl = document.getElementById("progress");
 
-/** @type {Map<number, string>} */
-let unlocked = loadUnlocked();
+/** @type {{ texts: Map<number, string>, codesUsed: Set<number>, finale: string | null }} */
+let progress = loadProgress();
 /** @type {Map<number, object>} */
 const cluePayloads = new Map();
 let kdfConfig = {
@@ -16,27 +17,51 @@ let kdfConfig = {
   hash: "SHA-256",
   iterations: 210_000,
 };
+/** @type {Map<number, HTMLElement>} */
+const cardNodes = new Map();
 
-function loadUnlocked() {
+function loadProgress() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return new Map();
+    if (!raw) {
+      return { texts: new Map(), codesUsed: new Set(), finale: null };
+    }
     const parsed = JSON.parse(raw);
-    return new Map(
-      Object.entries(parsed).map(([id, text]) => [Number(id), String(text)])
-    );
+    return {
+      texts: new Map(
+        Object.entries(parsed.texts || {}).map(([id, text]) => [
+          Number(id),
+          String(text),
+        ])
+      ),
+      codesUsed: new Set(
+        (parsed.codesUsed || []).map((id) => Number(id)).filter(Boolean)
+      ),
+      finale: parsed.finale ? String(parsed.finale) : null,
+    };
   } catch {
-    return new Map();
+    return { texts: new Map(), codesUsed: new Set(), finale: null };
   }
 }
 
-function saveUnlocked() {
-  const obj = Object.fromEntries(unlocked);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+function saveProgress() {
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify({
+      texts: Object.fromEntries(progress.texts),
+      codesUsed: [...progress.codesUsed],
+      finale: progress.finale,
+    })
+  );
 }
 
 function updateProgress() {
-  progressEl.textContent = `${unlocked.size} / ${CLUE_COUNT} unlocked`;
+  const revealed = progress.texts.size;
+  if (progress.finale) {
+    progressEl.textContent = `${revealed} / ${CLUE_COUNT} clues · finale unlocked`;
+  } else {
+    progressEl.textContent = `${revealed} / ${CLUE_COUNT} clues unlocked`;
+  }
 }
 
 function fromBase64(value) {
@@ -48,10 +73,15 @@ function fromBase64(value) {
   return bytes;
 }
 
+/** Lowercase and strip all whitespace; keep punctuation. */
+function normalizeCode(code) {
+  return String(code).replace(/\s+/g, "").toLowerCase();
+}
+
 async function deriveKey(code, salt) {
   const material = await crypto.subtle.importKey(
     "raw",
-    new TextEncoder().encode(code.trim()),
+    new TextEncoder().encode(normalizeCode(code)),
     "PBKDF2",
     false,
     ["deriveKey"]
@@ -93,6 +123,79 @@ function setFeedback(el, message, ok = false) {
   el.classList.toggle("is-ok", ok);
 }
 
+function applyCardState(id) {
+  const node = cardNodes.get(id);
+  if (!node) return;
+
+  const form = node.querySelector(".clue-form");
+  const textEl = node.querySelector(".clue-text");
+  const status = node.querySelector(".clue-status");
+  const finaleEl = node.querySelector(".clue-finale");
+
+  const text = progress.texts.get(id);
+  const codeUsed = progress.codesUsed.has(id);
+
+  if (text) {
+    node.classList.add("has-text");
+    textEl.hidden = false;
+    textEl.textContent = text;
+  } else {
+    node.classList.remove("has-text");
+    textEl.hidden = true;
+    textEl.textContent = "";
+  }
+
+  if (codeUsed) {
+    node.classList.add("is-code-used");
+    form.hidden = true;
+  } else {
+    node.classList.remove("is-code-used");
+    form.hidden = false;
+  }
+
+  if (id === CLUE_COUNT && finaleEl) {
+    if (progress.finale) {
+      finaleEl.hidden = false;
+      finaleEl.textContent = progress.finale;
+      node.classList.add("has-finale");
+    } else {
+      finaleEl.hidden = true;
+      finaleEl.textContent = "";
+      node.classList.remove("has-finale");
+    }
+  }
+
+  if (progress.finale && id === CLUE_COUNT) {
+    status.textContent = "Complete";
+  } else if (codeUsed) {
+    status.textContent = "Code used";
+  } else if (text) {
+    status.textContent = "Unlocked";
+  } else {
+    status.textContent = "Locked";
+  }
+}
+
+function revealText(id, text) {
+  progress.texts.set(id, text);
+  saveProgress();
+  updateProgress();
+  applyCardState(id);
+}
+
+function markCodeUsed(id) {
+  progress.codesUsed.add(id);
+  saveProgress();
+  applyCardState(id);
+}
+
+function revealFinale(text) {
+  progress.finale = text;
+  saveProgress();
+  updateProgress();
+  applyCardState(CLUE_COUNT);
+}
+
 function renderClue(id) {
   const node = template.content.firstElementChild.cloneNode(true);
   node.dataset.id = String(id);
@@ -101,24 +204,21 @@ function renderClue(id) {
   const form = node.querySelector(".clue-form");
   const input = form.querySelector(".code-input");
   const feedback = node.querySelector(".clue-feedback");
-  const textEl = node.querySelector(".clue-text");
-  const status = node.querySelector(".clue-status");
+
+  if (id === CLUE_COUNT) {
+    const finaleEl = document.createElement("p");
+    finaleEl.className = "clue-finale";
+    finaleEl.hidden = true;
+    node.appendChild(finaleEl);
+  }
 
   input.setAttribute("aria-label", `Code for clue ${id}`);
   input.name = `code-${id}`;
 
-  const existing = unlocked.get(id);
-  if (existing) {
-    node.classList.add("is-unlocked");
-    status.textContent = "Unlocked";
-    textEl.hidden = false;
-    textEl.textContent = existing;
-  }
-
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const code = input.value;
-    if (!code.trim()) return;
+    if (!normalizeCode(code)) return;
 
     const payload = cluePayloads.get(id);
     if (!payload) {
@@ -132,33 +232,44 @@ function renderClue(id) {
 
     try {
       const text = await decryptClue(payload, code);
-      unlocked.set(id, text);
-      saveUnlocked();
-      updateProgress();
+      markCodeUsed(id);
 
-      node.classList.add("is-unlocked");
-      status.textContent = "Unlocked";
-      textEl.hidden = false;
-      textEl.textContent = text;
-      setFeedback(feedback, "", true);
+      if (payload.unlocksId === FINALE_ID) {
+        revealFinale(text);
+        setFeedback(feedback, "Finale unlocked!", true);
+      } else {
+        const nextId = Number(payload.unlocksId);
+        revealText(nextId, text);
+        setFeedback(feedback, `Unlocked #${nextId}.`, true);
+        cardNodes.get(nextId)?.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+        });
+      }
+
       input.value = "";
     } catch {
-      setFeedback(feedback, "That code doesn’t unlock this clue.");
+      setFeedback(feedback, "That code doesn’t unlock the next clue.");
       input.select();
     } finally {
       button.disabled = false;
     }
   });
 
+  cardNodes.set(id, node);
   return node;
 }
 
 function renderAll() {
+  cardNodes.clear();
   const fragment = document.createDocumentFragment();
   for (let id = 1; id <= CLUE_COUNT; id += 1) {
     fragment.appendChild(renderClue(id));
   }
   listEl.replaceChildren(fragment);
+  for (let id = 1; id <= CLUE_COUNT; id += 1) {
+    applyCardState(id);
+  }
   updateProgress();
 }
 
@@ -185,11 +296,11 @@ async function init() {
       cluePayloads.set(clue.id, clue);
     }
 
-    // Drop stale unlocks if encrypted payloads were rebuilt.
-    for (const id of [...unlocked.keys()]) {
-      if (!cluePayloads.has(id)) unlocked.delete(id);
+    if (data.startingClue && !progress.texts.has(1)) {
+      progress.texts.set(1, String(data.startingClue));
+      saveProgress();
     }
-    saveUnlocked();
+
     renderAll();
   } catch (error) {
     listEl.innerHTML = `<li class="clue"><p class="clue-feedback">Couldn’t load the hunt. Run <code>npm run build</code> and refresh.</p></li>`;
