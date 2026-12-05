@@ -13,7 +13,6 @@ const outPath = join(root, "public", "clues.enc.json");
 const PBKDF2_ITERATIONS = 210_000;
 const SALT_BYTES = 16;
 const IV_BYTES = 12;
-const CLUE_COUNT = 20;
 
 function toBase64(buffer) {
   return Buffer.from(buffer).toString("base64");
@@ -77,13 +76,14 @@ async function loadSource() {
 
 const source = await loadSource();
 
-if (!Array.isArray(source.clues) || source.clues.length !== CLUE_COUNT) {
-  throw new Error(`clues.source.json must contain exactly ${CLUE_COUNT} clues.`);
+if (!Array.isArray(source.clues) || source.clues.length < 1) {
+  throw new Error("clues.source.json must contain at least one clue.");
 }
 
+const clueCount = source.clues.length;
 const byId = new Map();
 for (const clue of source.clues) {
-  if (!Number.isInteger(clue.id) || clue.id < 1 || clue.id > CLUE_COUNT) {
+  if (!Number.isInteger(clue.id) || clue.id < 1 || clue.id > clueCount) {
     throw new Error(`Invalid clue id: ${clue.id}`);
   }
   if (byId.has(clue.id)) {
@@ -98,7 +98,7 @@ for (const clue of source.clues) {
   byId.set(clue.id, clue);
 }
 
-for (let id = 1; id <= CLUE_COUNT; id += 1) {
+for (let id = 1; id <= clueCount; id += 1) {
   if (!byId.has(id)) {
     throw new Error(`Missing clue id: ${id}`);
   }
@@ -113,11 +113,11 @@ const finale =
  * - text for #N is the clue for #N (shown on card #N)
  * - #1 text starts visible (plaintext)
  * - entering code for #N unlocks text for #(N+1)
- * - entering code for #20 unlocks finale
+ * - entering the last code unlocks finale
  */
 const encryptedClues = [];
 
-for (let id = 1; id < CLUE_COUNT; id += 1) {
+for (let id = 1; id < clueCount; id += 1) {
   const current = byId.get(id);
   const next = byId.get(id + 1);
   const payload = await encryptText(current.code, String(next.text));
@@ -128,10 +128,10 @@ for (let id = 1; id < CLUE_COUNT; id += 1) {
   });
 }
 
-const last = byId.get(CLUE_COUNT);
+const last = byId.get(clueCount);
 const finalePayload = await encryptText(last.code, finale);
 encryptedClues.push({
-  id: CLUE_COUNT,
+  id: clueCount,
   unlocksId: "finale",
   ...finalePayload,
 });
@@ -150,5 +150,5 @@ const output = {
 
 await writeFile(outPath, `${JSON.stringify(output, null, 2)}\n`, "utf8");
 console.log(
-  `Encrypted chain: #1 starts open; each code unlocks the next clue → public/clues.enc.json`
+  `Encrypted ${clueCount}-clue chain: #1 starts open; each code unlocks the next → public/clues.enc.json`
 );

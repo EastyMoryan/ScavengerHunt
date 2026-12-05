@@ -1,6 +1,6 @@
 const STORAGE_KEY = "scavenger-hunt-progress-v2";
-const CLUE_COUNT = 20;
 const FINALE_ID = "finale";
+let clueCount = 0;
 
 const listEl = document.getElementById("clue-list");
 const template = document.getElementById("clue-template");
@@ -62,21 +62,21 @@ function saveProgress() {
 function updateProgress() {
   const revealed = progress.texts.size;
   if (progress.finale) {
-    progressEl.textContent = `${revealed} / ${CLUE_COUNT} clues · finale unlocked`;
+    progressEl.textContent = `${revealed} / ${clueCount} clues · finale unlocked`;
   } else {
-    progressEl.textContent = `${revealed} / ${CLUE_COUNT} clues unlocked`;
+    progressEl.textContent = `${revealed} / ${clueCount} clues unlocked`;
   }
 }
 
 /** Active step: first clue with text whose code hasn’t been entered yet. */
 function getCurrentClueId() {
-  for (let id = 1; id <= CLUE_COUNT; id += 1) {
+  for (let id = 1; id <= clueCount; id += 1) {
     if (progress.texts.has(id) && !progress.codesUsed.has(id)) {
       return id;
     }
   }
-  if (progress.finale || progress.codesUsed.has(CLUE_COUNT)) {
-    return CLUE_COUNT;
+  if (progress.finale || progress.codesUsed.has(clueCount)) {
+    return clueCount;
   }
   return 1;
 }
@@ -88,7 +88,7 @@ function setViewMode(mode, { scroll = false } = {}) {
   expandAllBtn.classList.toggle("is-active", mode === "all");
   showCurrentBtn.classList.toggle("is-active", mode === "current");
 
-  for (let id = 1; id <= CLUE_COUNT; id += 1) {
+  for (let id = 1; id <= clueCount; id += 1) {
     const node = cardNodes.get(id);
     if (!node) continue;
 
@@ -194,7 +194,7 @@ function applyCardState(id) {
     form.hidden = false;
   }
 
-  if (id === CLUE_COUNT && finaleEl) {
+  if (id === clueCount && finaleEl) {
     if (progress.finale) {
       finaleEl.hidden = false;
       finaleEl.textContent = progress.finale;
@@ -206,7 +206,7 @@ function applyCardState(id) {
     }
   }
 
-  if (progress.finale && id === CLUE_COUNT) {
+  if (progress.finale && id === clueCount) {
     status.textContent = "Complete";
   } else if (codeUsed) {
     status.textContent = "Code used";
@@ -234,7 +234,7 @@ function revealFinale(text) {
   progress.finale = text;
   saveProgress();
   updateProgress();
-  applyCardState(CLUE_COUNT);
+  applyCardState(clueCount);
 }
 
 function renderClue(id) {
@@ -246,7 +246,7 @@ function renderClue(id) {
   const input = form.querySelector(".code-input");
   const feedback = node.querySelector(".clue-feedback");
 
-  if (id === CLUE_COUNT) {
+  if (id === clueCount) {
     const finaleEl = document.createElement("p");
     finaleEl.className = "clue-finale";
     finaleEl.hidden = true;
@@ -302,11 +302,11 @@ function renderClue(id) {
 function renderAll() {
   cardNodes.clear();
   const fragment = document.createDocumentFragment();
-  for (let id = 1; id <= CLUE_COUNT; id += 1) {
+  for (let id = 1; id <= clueCount; id += 1) {
     fragment.appendChild(renderClue(id));
   }
   listEl.replaceChildren(fragment);
-  for (let id = 1; id <= CLUE_COUNT; id += 1) {
+  for (let id = 1; id <= clueCount; id += 1) {
     applyCardState(id);
   }
   updateProgress();
@@ -342,6 +342,10 @@ async function init() {
 
     for (const clue of data.clues || []) {
       cluePayloads.set(clue.id, clue);
+    }
+    clueCount = cluePayloads.size;
+    if (clueCount < 1) {
+      throw new Error("No clues found in clues.enc.json");
     }
 
     if (data.startingClue && !progress.texts.has(1)) {

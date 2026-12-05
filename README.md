@@ -1,6 +1,6 @@
 # Scavenger Hunt (Cloudflare Pages)
 
-A static 20-clue scavenger hunt. Clue text is **AES-256-GCM encrypted** so reading the page source won’t reveal later clues.
+A static scavenger hunt with a chained clue list. Clue text is **AES-256-GCM encrypted** so reading the page source won’t reveal later clues.
 
 ## How it works
 
@@ -8,7 +8,7 @@ A static 20-clue scavenger hunt. Clue text is **AES-256-GCM encrypted** so readi
 2. Run `npm run build` — this encrypts the chain into `public/clues.enc.json`.
 3. Deploy the `public/` folder to Cloudflare.
 
-**Chain:** `#1`’s text starts visible. Entering the code for `#N` unlocks the text for `#N+1`. Entering `#20`’s code unlocks the `finale`. So the `text` next to `CODE-TWO` is the clue for `#2`; entering `CODE-TWO` reveals `#3`’s text.
+**Chain:** `#1`’s text starts visible. Entering the code for `#N` unlocks the text for `#N+1`. Entering the last code unlocks the `finale`. So the `text` next to a code is that clue’s text; entering the code reveals the next clue.
 
 Unlocked progress is saved in `localStorage`.
 
@@ -66,6 +66,6 @@ In `clues.source.json`:
 }
 ```
 
-Use 20 clues with ids `1`–`20`. Each `text` belongs to that clue number. Codes are case-insensitive; all whitespace is stripped (punctuation is kept).
+Use consecutive clue ids starting at `1`. Each `text` belongs to that clue number. Codes are case-insensitive; all whitespace is stripped (punctuation is kept).
 
 After changing clues, rebuild so `public/clues.enc.json` updates. Players may need to clear site data if an old unlock was cached for a rewritten clue.
