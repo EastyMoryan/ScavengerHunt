@@ -1,4 +1,6 @@
 const STORAGE_KEY = "scavenger-hunt-progress-v2";
+const SESSION_KEY = "scavenger-hunt-session-v1";
+const TRACKED_KEY = "scavenger-hunt-tracked-v1";
 const FINALE_ID = "finale";
 let clueCount = 0;
 
@@ -46,6 +48,70 @@ function loadProgress() {
   } catch {
     return { texts: new Map(), codesUsed: new Set(), finale: null };
   }
+}
+
+function getSessionId() {
+  try {
+    let id = localStorage.getItem(SESSION_KEY);
+    if (!id) {
+      id = crypto.randomUUID();
+      localStorage.setItem(SESSION_KEY, id);
+    }
+    return id;
+  } catch {
+    return null;
+  }
+}
+
+function loadTracked() {
+  try {
+    const raw = localStorage.getItem(TRACKED_KEY);
+    return new Set(raw ? JSON.parse(raw) : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function saveTracked(seen) {
+  try {
+    localStorage.setItem(TRACKED_KEY, JSON.stringify([...seen]));
+  } catch {
+    // ignore
+  }
+}
+
+/** Best-effort funnel ping. Never blocks or surfaces errors to the player. */
+function trackStage(stage) {
+  try {
+    const sessionId = getSessionId();
+    const key = String(stage);
+    if (!sessionId || !key) return;
+
+    const seen = loadTracked();
+    if (seen.has(key)) return;
+
+    void fetch("/api/event", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ stage: key, sessionId }),
+      keepalive: true,
+    })
+      .then((response) => {
+        if (!response.ok && response.status !== 204) return;
+        seen.add(key);
+        saveTracked(seen);
+      })
+      .catch(() => {});
+  } catch {
+    // ignore
+  }
+}
+
+function trackReachedStages() {
+  for (const id of progress.texts.keys()) {
+    trackStage(id);
+  }
+  if (progress.finale) trackStage("finale");
 }
 
 function saveProgress() {
@@ -268,11 +334,13 @@ function renderClue(id) {
 
       if (payload.unlocksId === FINALE_ID) {
         revealFinale(text);
+        trackStage("finale");
         setFeedback(feedback, "Finale unlocked!", true);
         setViewMode(viewMode, { scroll: viewMode === "current" });
       } else {
         const nextId = Number(payload.unlocksId);
         revealText(nextId, text);
+        trackStage(nextId);
         setFeedback(feedback, `Unlocked #${nextId}.`, true);
         setViewMode(viewMode, { scroll: true });
       }
@@ -353,6 +421,7 @@ async function init() {
     }
 
     renderAll();
+    trackReachedStages();
   } catch (error) {
     listEl.innerHTML = `<li class="clue"><p class="clue-feedback">Couldn’t load the hunt. Run <code>npm run build</code> and refresh.</p></li>`;
     console.error(error);

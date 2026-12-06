@@ -6,7 +6,7 @@
   "scripts": {
     "encrypt": "node scripts/encrypt.mjs",
     "build": "node scripts/encrypt.mjs",
-    "dev": "wrangler pages dev public",
+    "dev": "wrangler dev",
     "deploy": "npm run build && wrangler pages deploy public --project-name=scavenger-hunt",
     "deploy:prod": "npm run build && wrangler pages deploy public --project-name=scavenger-hunt --branch=main",
     "pages:deploy": "wrangler pages deploy public"

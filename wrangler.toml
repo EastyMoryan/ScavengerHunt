@@ -1,6 +1,15 @@
-name = "scavenger-hunt"
+name = "scavengerhunt"
+main = "src/index.js"
 compatibility_date = "2024-12-01"
 
-# Static site for Workers deploy (`npx wrangler deploy`)
+# Worker serves public/ as static assets and handles /api/* in src/index.js.
+# Deployed from GitHub via Workers Builds (deploy command: npx wrangler deploy).
 [assets]
 directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+# Click counter storage. The STATS_TOKEN secret is set in the Worker, not in this file.
+[[kv_namespaces]]
+binding = "HUNT_STATS"
+id = "14aa5ebdb3234b2395a790b82aacf253"
