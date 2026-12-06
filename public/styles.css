@@ -372,6 +372,43 @@ main {
   background: rgba(0, 0, 0, 0.2);
 }
 
+.clue-hints {
+  margin-top: 0.75rem;
+}
+
+.clue-hints[hidden],
+.hint-btn[hidden] {
+  display: none;
+}
+
+.hint-list {
+  margin: 0 0 0.6rem;
+  padding-left: 1.1rem;
+  color: var(--pine);
+  font-size: 0.92rem;
+}
+
+.hint-list li + li {
+  margin-top: 0.35rem;
+}
+
+.hint-btn {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--lantern-deep);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--pine);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.hint-btn:hover {
+  background: rgba(196, 137, 46, 0.14);
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

@@ -95,7 +95,19 @@ for (const clue of source.clues) {
   if (!clue.text || !String(clue.text).trim()) {
     throw new Error(`Clue #${clue.id} is missing text.`);
   }
+  if (clue.hints !== undefined && !Array.isArray(clue.hints)) {
+    throw new Error(`Clue #${clue.id} hints must be an array of strings.`);
+  }
   byId.set(clue.id, clue);
+}
+
+/** Hints are shown in order; hint i opens i × 30 minutes after the clue unlocks. */
+const hints = {};
+for (const clue of source.clues) {
+  const list = (clue.hints ?? [])
+    .map((hint) => String(hint).trim())
+    .filter(Boolean);
+  if (list.length) hints[clue.id] = list;
 }
 
 for (let id = 1; id <= clueCount; id += 1) {
@@ -140,6 +152,7 @@ const output = {
   title: source.title || "Ritualistic Hunt",
   subtitle: source.subtitle || "Enter each code to unlock the next clue.",
   startingClue: String(byId.get(1).text),
+  hints,
   kdf: {
     name: "PBKDF2",
     hash: "SHA-256",

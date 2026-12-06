@@ -2,6 +2,8 @@ const STORAGE_KEY = "scavenger-hunt-progress-v2";
 const SESSION_KEY = "scavenger-hunt-session-v1";
 const TRACKED_KEY = "scavenger-hunt-tracked-v1";
 const FINALE_ID = "finale";
+const HINT_STEP_MS = 30 * 60 * 1000;
+const HINT_CHECK_MS = 30 * 1000;
 let clueCount = 0;
 
 const listEl = document.getElementById("clue-list");
@@ -12,10 +14,12 @@ const expandAllBtn = document.getElementById("expand-all");
 const showCurrentBtn = document.getElementById("show-current");
 const resetProgressBtn = document.getElementById("reset-progress");
 
-/** @type {{ texts: Map<number, string>, codesUsed: Set<number>, finale: string | null }} */
+/** @type {{ texts: Map<number, string>, codesUsed: Set<number>, finale: string | null, unlockedAt: Map<number, number>, hintsShown: Map<number, number> }} */
 let progress = loadProgress();
 /** @type {Map<number, object>} */
 const cluePayloads = new Map();
+/** @type {Map<number, string[]>} */
+let hintsById = new Map();
 let kdfConfig = {
   name: "PBKDF2",
   hash: "SHA-256",
@@ -26,11 +30,21 @@ const cardNodes = new Map();
 /** @type {"all" | "current"} */
 let viewMode = "current";
 
+function emptyProgress() {
+  return {
+    texts: new Map(),
+    codesUsed: new Set(),
+    finale: null,
+    unlockedAt: new Map(),
+    hintsShown: new Map(),
+  };
+}
+
 function loadProgress() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) {
-      return { texts: new Map(), codesUsed: new Set(), finale: null };
+      return emptyProgress();
     }
     const parsed = JSON.parse(raw);
     return {
@@ -44,9 +58,21 @@ function loadProgress() {
         (parsed.codesUsed || []).map((id) => Number(id)).filter(Boolean)
       ),
       finale: parsed.finale ? String(parsed.finale) : null,
+      unlockedAt: new Map(
+        Object.entries(parsed.unlockedAt || {}).map(([id, time]) => [
+          Number(id),
+          Number(time),
+        ])
+      ),
+      hintsShown: new Map(
+        Object.entries(parsed.hintsShown || {}).map(([id, count]) => [
+          Number(id),
+          Number(count),
+        ])
+      ),
     };
   } catch {
-    return { texts: new Map(), codesUsed: new Set(), finale: null };
+    return emptyProgress();
   }
 }
 
@@ -121,6 +147,8 @@ function saveProgress() {
       texts: Object.fromEntries(progress.texts),
       codesUsed: [...progress.codesUsed],
       finale: progress.finale,
+      unlockedAt: Object.fromEntries(progress.unlockedAt),
+      hintsShown: Object.fromEntries(progress.hintsShown),
     })
   );
 }
@@ -274,12 +302,71 @@ function applyCardState(id) {
   } else {
     status.textContent = "Locked";
   }
+
+  applyHintState(id);
 }
 
 function revealText(id, text) {
   progress.texts.set(id, text);
+  if (!progress.unlockedAt.has(id)) {
+    progress.unlockedAt.set(id, Date.now());
+  }
   saveProgress();
   applyCardState(id);
+}
+
+/** Players who unlocked clues before hints shipped start their timers now. */
+function ensureUnlockTimes() {
+  for (const id of progress.texts.keys()) {
+    if (!progress.unlockedAt.has(id)) {
+      progress.unlockedAt.set(id, Date.now());
+    }
+  }
+}
+
+function hintsForClue(id) {
+  return hintsById.get(id) || [];
+}
+
+/** How many hints have opened for this clue, based on time since it unlocked. */
+function hintsOpenCount(id) {
+  const unlockedAt = progress.unlockedAt.get(id);
+  if (!unlockedAt) return 0;
+  const elapsed = Date.now() - unlockedAt;
+  const reached = Math.floor(elapsed / HINT_STEP_MS);
+  return Math.min(reached, hintsForClue(id).length);
+}
+
+function applyHintState(id) {
+  const node = cardNodes.get(id);
+  if (!node) return;
+
+  const wrap = node.querySelector(".clue-hints");
+  const list = node.querySelector(".hint-list");
+  const button = node.querySelector(".hint-btn");
+  if (!wrap || !list || !button) return;
+
+  const hints = hintsForClue(id);
+  const shown = progress.hintsShown.get(id) || 0;
+  const active =
+    progress.texts.has(id) && !progress.codesUsed.has(id) && hints.length > 0;
+  const canReveal = active && hintsOpenCount(id) > shown;
+
+  list.replaceChildren(
+    ...hints.slice(0, shown).map((hint) => {
+      const item = document.createElement("li");
+      item.textContent = hint;
+      return item;
+    })
+  );
+  button.hidden = !canReveal;
+  wrap.hidden = !active || (shown === 0 && !canReveal);
+}
+
+function refreshHints() {
+  for (let id = 1; id <= clueCount; id += 1) {
+    applyHintState(id);
+  }
 }
 
 function markCodeUsed(id) {
@@ -312,6 +399,14 @@ function renderClue(id) {
 
   input.setAttribute("aria-label", `Code for clue ${id}`);
   input.name = `code-${id}`;
+
+  node.querySelector(".hint-btn").addEventListener("click", () => {
+    const shown = progress.hintsShown.get(id) || 0;
+    if (shown >= hintsOpenCount(id)) return;
+    progress.hintsShown.set(id, shown + 1);
+    saveProgress();
+    applyCardState(id);
+  });
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -415,13 +510,19 @@ async function init() {
       throw new Error("No clues found in clues.enc.json");
     }
 
+    hintsById = new Map(
+      Object.entries(data.hints || {}).map(([id, list]) => [Number(id), list])
+    );
+
     if (data.startingClue && !progress.texts.has(1)) {
       progress.texts.set(1, String(data.startingClue));
-      saveProgress();
     }
+    ensureUnlockTimes();
+    saveProgress();
 
     renderAll();
     trackReachedStages();
+    setInterval(refreshHints, HINT_CHECK_MS);
   } catch (error) {
     listEl.innerHTML = `<li class="clue"><p class="clue-feedback">Couldn’t load the hunt. Run <code>npm run build</code> and refresh.</p></li>`;
     console.error(error);

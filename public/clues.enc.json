@@ -2,6 +2,65 @@
   "title": "Ritualistic Hunt",
   "subtitle": "Each code unlocks the next clue.",
   "startingClue": "Remember to follow the raver code",
+  "hints": {
+    "1": [
+      "Have you given a kandi to the bartender yet?"
+    ],
+    "2": [
+      "Where could I replace my souvenir rock from my heavenly time at Red Rocks?"
+    ],
+    "3": [
+      "I think these are closer to flying fish than swimming fish"
+    ],
+    "4": [
+      "Fires are outdoors, and they're bright"
+    ],
+    "5": [
+      "Google Lens/Visual Intelligence might help you identify who this is. Find the romans"
+    ],
+    "6": [
+      "I really WANTED that CAT nap"
+    ],
+    "7": [
+      "Before I was called Neo, they called me this"
+    ],
+    "8": [
+      "Match the runes by the stage to the slides"
+    ],
+    "9": [
+      "When you find this, check the associated instagram"
+    ],
+    "10": [
+      "Hint coming soon."
+    ],
+    "11": [
+      "Hint coming soon."
+    ],
+    "12": [
+      "Hint coming soon."
+    ],
+    "13": [
+      "Hint coming soon."
+    ],
+    "14": [
+      "Hint coming soon."
+    ],
+    "15": [
+      "Hint coming soon."
+    ],
+    "16": [
+      "Hint coming soon."
+    ],
+    "17": [
+      "Hint coming soon."
+    ],
+    "18": [
+      "Hint coming soon."
+    ],
+    "19": [
+      "Hint coming soon."
+    ]
+  },
   "kdf": {
     "name": "PBKDF2",
     "hash": "SHA-256",
@@ -11,135 +70,135 @@
     {
       "id": 1,
       "unlocksId": 2,
-      "salt": "enBJcN23lNt8xQ9+zkJiLg==",
-      "iv": "n9s3BuxUCQlg2kku",
-      "ciphertext": "gCwOwjiwDnlcONosbSvcCQ2OKkDS6VukxX2TmeTbOhRf5W0M48lMzhbk6yOHLcB9J2VM8aVfyPPXaznxcT/cqlPgOwH6VSELiLYt+iRy66b/Z/4/0fva4ZIFlXN6JIDnkpbgaqGwkmeBye9tzByUrQ=="
+      "salt": "Xsrl/RRrguPyzXv4R5TzGA==",
+      "iv": "YW9wWxXQcc9sIYgV",
+      "ciphertext": "4tg2KtkWX2wIzmuQTaySmDUS3/3Uqucr7nH8HiDZTfjVi+jqdoqqDdc8g6sBnTdbhKY2E3y61iWGJxQVtRuxUY4C8q4/3fjk/DueE5QsKTuQNaJahGMw5I0zgb7mwWQxO5u+aNG5masbrKFTM/Vu4g=="
     },
     {
       "id": 2,
       "unlocksId": 3,
-      "salt": "aL2asQqk1BptN5CGa9srqQ==",
-      "iv": "NPsubs3NNZvLnHJ4",
-      "ciphertext": "iHSyCs2kN9fXixdIswdU0KbJ/zPAaNdeh38mJk2c2a8Bw5SoAhJNtDcL1MLPzYhcG5/g13rEg8Xk+lrm5Ww2UMg/YV5aWTuox5vzKqxBtffQzP4pIIxAVe/3WMow/tgCmKL6AsCc5khtGrolZZoakKBdHeVZzEkf5/7ijQmYOLw24kU3/gyzD746SOnoHnbXLz/yAw=="
+      "salt": "kgb+3EYkPAOR0ZkCnQWGOA==",
+      "iv": "ufW64BO1U8TI+Mec",
+      "ciphertext": "OGNTkwgqRxFVR5VOPxz5UyXuv6DXTH8viQHPc2DW1IuzLzZ70Du5fPGjflLgTagRurTn1zUvXyPtjLk9RHMeztldoRYjzm6Rj92HU67avKoVBxmG1fan8ub+/xMgfGzuJpd3XrRI94bPjDxuY5l+0Fr0uGtdpEbK7HYLr4M56gSXAXhbmS/KbqHQgiotWYmNztrBjg=="
     },
     {
       "id": 3,
       "unlocksId": 4,
-      "salt": "qWGaKomAeHUGWPmAsz6ddg==",
-      "iv": "zioFi2ivK1JcsMUr",
-      "ciphertext": "LydI/zAEPt0lTTjvGCFodehjjxn0HuFGf2y/7ghAkvk0mk5BmuhAsvhL9AJEZLM2xfNMAUYZnEporHmlN40XwNil9UU2DI6/clFtAgpN2AMUhDJ8TIHXSk/vnMD6hw960B7HpTc="
+      "salt": "dYf9xdFN5h4ZSZyTpxHOuw==",
+      "iv": "6LQubV+iMJ5vOYFs",
+      "ciphertext": "c6mWw+W+CAYORXtMoEPj3JTJJ1jvDc+HTGhlgv2pn3sxg4rdTqVrdfii+QYwIhOJn/jXGc0pmpKDmwUn3Z4LmFb8DijutPevLLLkyGFA/x756OkWxhZE8tBfX0+Kpvy8EjqDrBg="
     },
     {
       "id": 4,
       "unlocksId": 5,
-      "salt": "UTrsHtEFpuTSRstM9dtLCA==",
-      "iv": "+B57m2yTJNj3F+Wc",
-      "ciphertext": "I9+TC7ZVxPJBeycPMwi062tv4Ah3TyVra/kEwll8iNIDQsfJZYrD1ihZX6nYzkS6APH59obNrmRDgFkmlxE4XRjmvvV8D5fX5TGWxqicsPNBHckTstH3vwkwFkc5dciqsNqX6TkH1pgr4/OmRDFNToHcYMEaxbRHmre57e8mCF5scU3UmwiSY/kLPI/NROcnuvjY50i/r/rfZttcvrQLKZmlIOnxtsgc7Uza1DZilr4bm/Xb8g=="
+      "salt": "S0EVrnWlRlMPyjDiyti9Gg==",
+      "iv": "vy1cpqvYIvej1BRr",
+      "ciphertext": "Y9bEXWgqsylYzU+P7FEVgJCedix1oUw9D6xMqkcvdl0FMj8DwoyWwQ+slAPhaO6x2JHipQ1EK5GgIvPHG4IcmvXX6etsfZqKn5ypMzr0WOLv4OmH6wW2M2FNpVN/RVS6MH2/nAAAMVy6i84/SvTRbsZsy3Yu3a1p28CzGr0cdlURZstRXkGlzx57QekqkWScqauraq2Uju+S0mhM4+EjxnRo2jP/dI99kDtrba0lXLEao12BkA=="
     },
     {
       "id": 5,
       "unlocksId": 6,
-      "salt": "583MyhSA9i6bReLolybLbA==",
-      "iv": "a3DAKfoD2zX2qWDS",
-      "ciphertext": "yKN9NSSM82MCXoGCN3GLptaA5MU+WlllGCRd9oS5LYZBV0li3W+LCy8yeLEX8TCorEXMTnReSS+48FcoQs3zBNxGod9bKNqZ5BeCfnTIiIbPjDeno8ugZht38kuPu2pP77h728n/ib+mODoqtwEuCGz0oNCmvCmcTEV9NRFS1ipbPwo3"
+      "salt": "dCjdpxxQjf5+gNLV7MQOmA==",
+      "iv": "anOFkzfHFD1XNjh3",
+      "ciphertext": "T6vcBK47wjWQrk3VNLgzj6c5BlPQoaq6wtdLQ+BTMkRortVt5T41sD9XiSgJT7Yvet0EX69P0EsBgn56c9SBPbrj7g/S+duiELaSKrWxOZfku82h2TQy5DXyImxZShRFPLdbHeHkszLuA1Ykk9hJT7fY0ZOpzJR0ReePRgj97LAAkD6m"
     },
     {
       "id": 6,
       "unlocksId": 7,
-      "salt": "GZX+pyLo3NgmL0nQONMXKg==",
-      "iv": "kCkinodh595xdVFf",
-      "ciphertext": "wRq/OmsDPYOE1h17KrGLmWfGERG+dC0T2jiyiIXjgZcB/hch0PgpmMyDq2OmTTqQVLoaFCotAfMchNjFOF3uOLQ="
+      "salt": "JWylDcXDw4v2fg20KTl3ig==",
+      "iv": "EOQJh/MQ39r3hE8G",
+      "ciphertext": "jlkfIbrhLG9jX2kZWjHxDI44MLJtqcDFWuFpAulseXAfovIqN9o0xIEME30ohzxU47wN3OKhzEF4B3nSdqb+bcU="
     },
     {
       "id": 7,
       "unlocksId": 8,
-      "salt": "U0lJ7fbGycBFU+Q2Er6NHA==",
-      "iv": "d2m2aE+dWcqTXcR0",
-      "ciphertext": "E5UB0RNHstZjN2PEmC+fq20o4BGjxJpuUjdoFXlhnUywEPHgmDEFtN3QwRAak/jNxS+/AnJaKtQEKKQ0fAzeWJdav2dB2B9Y57R4CL7oPsV4RU/9i4ZeM5izKvKreNGkZUGzQBLxwIGo9FbY1UysKxHjtKTKQy65JQi9DsjqPIcGXSSNvbIV6ZnhzbE5a3IizAIUAnTWfw206bgFiXpfMeNktfVNuqEA4XArSDOkXrjlV6finx6UAecQluZl4jpVNqJ3t7BrYGGxbMaOHcBHNLD1jyvznK6LBJ4F1ULbuc4iTL7YxynRFed8h5qJ9X8/opm/HV0pG8ruvApQHP/BD7sjlN5VFWM7BqmnX3vTB04MWXZk7DRpVo0Zat+oZ+XoR4fvb2TmqqvXoJqANxIrfZm0Rd126dU="
+      "salt": "uQYmTSEf5+9aq83nedPWzQ==",
+      "iv": "WUwg+MBBo7kE8KPu",
+      "ciphertext": "4xTZlUYKz/81LDsMpsvZOL67DKAxOoUtAXO5niqRIfZekUbWtSj/qNtghwz/op/M7jv+horHNLfpcc2PgnKqoiysdNqFjaFEX2SmKTjxg4rwoLbdW5r328QTzjrrdzYJo8pOsx8K3Tw2HBDnWBW/U1vMAhydQNeEV4GKIA/M0ybOgrEv2v6L5aBumhVgH/vvZxTnyphMF/VEZPT/JkeAcdjCYhBWxKvLCxe1LB1E6h/DqAS4yMUEvMIi9pyBllDx42baWU2T2SnEUkmOBVl+wmBdmuv7FDaRrk/S/ipyJ5s+/pz4vcxbU9l/BVFR2tm47tQe6TcQm/j+jUMcPh4H9RNdkE4KxwFFMb4oUeTC7wbRbvVcx3kkpsJvgRo9gowy4IxBvBWvWLM+hcxzIsNvLeObYPACXSI="
     },
     {
       "id": 8,
       "unlocksId": 9,
-      "salt": "5JQKidNBdoRvcPa+jJwZyw==",
-      "iv": "U6LUFdYoFRXCBuvS",
-      "ciphertext": "I1OQ34udwaHIqMdkEB3VY6qMu57m8Bv25g0bQow8ytARTQkwLetiDe0pGQojaOiM/m78R6ARsNyrXL6aCGmz6EDpuo9YHNn9nc5nmPp22qcCeYw6KumdjTqIVDe3O9yONhaLStuncw5fvYKk0e+Zx7OR3hu8q2V12Opf4PgLfixzrsr5h2U/MY9jZ9wMj+o+Edq7Fmg5z+YHFxHQTaa+eODSo30o1lmU8oiW9wJenSWd4/fYX8BTLL6Jru4SMBJpHSvr/HzfZWO6SVj4CILCDZQRLtoEkTY9GOX0"
+      "salt": "8DoN1ug3PXPwsKMHCYe/tQ==",
+      "iv": "0v0vwF81rvGisdz4",
+      "ciphertext": "Kos9Y2KQs4oznShSscvUQ3O40AnNC+vx81o0bZ91W41lN/+KLFDj+eRC9pXIP+1caHiDZops/5qcXOxSo+K9esQyuBHIJcBQSztqhEC3wyYV1HTN4YVkkL9Kz/iylFxqf94xpeXV+mjK76HwlmaDVnqKJ7lCSfk/SImiLiWlLci+x6ORXJPt/cFCS39MKigu0BkKsijbgvCxNllA5g2/ThyOJ7452SmgyqxVyB6ccQb8cHzOqsZw8WDzdif22rg8LUVWevOXHAYyHmPB4D1dcUDAZWVD/35dn2Mg"
     },
     {
       "id": 9,
       "unlocksId": 10,
-      "salt": "uCoHCOEu3iqXvyLg45z3sQ==",
-      "iv": "ewRuiVkVtD25R6Fi",
-      "ciphertext": "29mcZfimFuAbLCLT2W/jceNSplSlfvPj6Nf4L9f4cBjk7Sqj/5xdSDr3OWnCDiC6j1fwxKlVeJJ40SCmgW8FGudhhBxflN5yJILAwMYzQ9kXVWlsIAWXuYpurICvaUGL1WVlFS8ObtV8AQE7Wu5bKlgwyF5qa9k8AGACGJX3Qwu8utiVhEJHAhxWuSjb2Wl/+eDQS0CtSjZuBcKSCu8lA0/3H3HiRGqvCGtd"
+      "salt": "H9ZC5inb9u1HxnXYw+s5PA==",
+      "iv": "ejIBURlxebc+lqyp",
+      "ciphertext": "uoIs7oqKrIMpV19qwKMjTaVlsskcAOA5SlJWMUVxcttAyWimZOLY+GT37h1p7T3fp3EN1HdwkUAjHB7MBnmfZZfIAK40+nwjA6XFio6SErvzUDf3Wyyp8qJB+tho9JqUarRhRbFgEyq3UME+giBH++FLGm7rULi7CnCrrg4UcJ7ZHnsBd8BBAWh/PIe8kNaMSIm/mN1umwsjzBfdwl8m8BY/LTxnFj9PR0Qb"
     },
     {
       "id": 10,
       "unlocksId": 11,
-      "salt": "pfVBSGwtlATF05L0JgqNqw==",
-      "iv": "hdweEfpBi8U+jh0X",
-      "ciphertext": "M3l9/ScW7UKTVtyiFVL1uatoVzi/wrt4IfvnWoFKaGbm5WwaqIAkWmkZ6plRKrDc/aqwtVQT4yNAXr77Ituxhy+who0fPAa9yCC5VJRW+oC7cpYJc3ygQI6P34ArB4mMhEPgvgPG7U1DLadZagMdbe7JRdomG/t5cYRMHtWmf81CQTzxdavweQVpoCq45O5muaBZrz31KeeFZI3qhE/bkk8Fx+0="
+      "salt": "9/DUAE6ezvxnZafRuNY+Ew==",
+      "iv": "5YJypTBYYOjV5as3",
+      "ciphertext": "d53LEhvbBGA41mwBBFxCwyedxZh3u4ul8uhn1af54rF8ZDuJP75bFF7wpj8IPpidBbRdw3a3HiBhbN/4fHfXnP+GMbtEs43wveEFYFYcMuD40DEUMtMcbcEctGIyhWQijbN0f19AQW+x10IYfDUmDmzcS+wCMCYaGUhbuNT2Qdz+tQ2wS3n9CU8MUDZZ0iRxhl1+rYXGgWWIV7js2NGLTNDzu2o="
     },
     {
       "id": 11,
       "unlocksId": 12,
-      "salt": "K6/lqXnVEqvqtqjDP6nS0g==",
-      "iv": "inqbtf+M4yG4YBdm",
-      "ciphertext": "hk49F9Ic7W0W9L++R5qRZp+IHbXjO1ddpVnic46pH2uRhq+FtvIY+8WWfeNyiZRoUZ2p6qZLovA3kZAZcOQqLLyBgkmlB3jelUFRsi4rsQ1mAfbPQvAh7ZSiE1DAM3XwDSr2O8nf9puiVPpfisppXF8zJEL2eaOKvZ8DiWQdnyP8FhDKQYlNRUBz2RQk7NX1scyx9GVZGnOPUoJZU+b3ql0m/elC5RgDmIPLdITXukFFvC6xfrsBqk8UGQfG6ibgarZURB7yrV8wOg9+1MJqANi2Qjh71NbiSvsD07aYUbuLfBDQ8HDdPSAmCNTn+HX3jXqUMBtmfkFUu8QUA9IB5EsDR/83sI3xUP0xrIV0vHa5WG4="
+      "salt": "X+aMVNdhrJBpy+aj0ZTP9Q==",
+      "iv": "7w/MpdcYaQLJ86ZG",
+      "ciphertext": "b71vqu8haEct1o0wE9r3E6rkuW1eKi1JMwTHBTKuzMDGBDoJLDZi0A+iMjmCiIgN7GXQTn3cPIw9zKsJ+r4Ypx1jZmZPQSp6vLYhCNXOTP3zTN/l3oYLcOGTxJGkkx+A0IsMKF8ihAa0SdKngh4BupTJvDiyIisBRU8johUSPHeRloSd1KuVOcK10MWh5JUi//sFCyvm+DmDhkvKwWlbPvrKTtCCS+db/xxww1romfuaS+QNA4bT7RGi/vFLe/4XDlyZgxuCFbvYXUvOl+KvsGOmvl6i88hn+g9VWa2X5v8ZpyJ/9QoA18mu2odfy2vthuEauljY4TK8WyWtynIQrvL23NtJK0kMErLGPTMAnH35SFM="
     },
     {
       "id": 12,
       "unlocksId": 13,
-      "salt": "HHg2WrmrVf4L/nkPbVtDNg==",
-      "iv": "+IOPbfxzUEj7/7Ft",
-      "ciphertext": "KWnfWYxHxTewglrSce6RD9TV27y4Z7TBK6HPwB5Y9XfS/wZ8OIDqBzESWwgBtn9dwT2qrt1YEvcLe1Juaw=="
+      "salt": "td0f6vwteKkzmAewg8mAjw==",
+      "iv": "M22yIA649i9bHrV1",
+      "ciphertext": "GAMz+9rhmSuMmRi8b1XGZVpQRhsX2QM5zoQswiA+rF+9IeDr5gDxrEhCY6cB4Dpd16xWhKEFFx6wwxsscg=="
     },
     {
       "id": 13,
       "unlocksId": 14,
-      "salt": "VD6K3d7RL7318I41F2hQgg==",
-      "iv": "QpkdFyQp0QQB3XVV",
-      "ciphertext": "vcVUU0Ihmwh3UfYsrwSlXxattzsJQAjlfHBjTWby5takpzr8WXkNhZbxCMm34YEWw7jCkieBdHBNlA=="
+      "salt": "elo0FQhfrTlJHUTBogFMRQ==",
+      "iv": "9LmVDsdD3xCQHgfu",
+      "ciphertext": "72jJYC9eelxC/QfoXWLQuIwy2CXzxpl1Ipdcl0COm3xiWIRSVKAHPnsquuwY9OF1rPyIFTDUpuoLZw=="
     },
     {
       "id": 14,
       "unlocksId": 15,
-      "salt": "0FIIzVFSUE/7E2kfQghTYw==",
-      "iv": "e0WpLCOyBfUH2Cng",
-      "ciphertext": "8rOkbOrouF7pp0YTvlaYneBBHpk3mb1IIbaXMU0R5bWaZCR8+z/LK9HS7Rn14/OaHAq+ujTIg/nU925yq7GC+WA="
+      "salt": "iAE0GiP9HLh1Xc159Ds6Nw==",
+      "iv": "8uD9SVDwGJ7Tdl/n",
+      "ciphertext": "CcrwcjS5KvwBXyGCmVH94+pf33/9iA9LGagJ4gKWVqyqmaYWZ3jUQHHWpD0EgbBV1WZedUiXrWbGrwYKBFoKQjw="
     },
     {
       "id": 15,
       "unlocksId": 16,
-      "salt": "1jKm33po/DD40EFdoG4wNg==",
-      "iv": "Kozmhvx+fhVnvCEY",
-      "ciphertext": "+TIqsoDJSG5sknn4YnJfpdSYz+QmPhDLBf2veoJuv7kEvTdxcqrRQ0zw/YiHAcAg928+Zd5NvqN1xS/utNSAQyqFWZN/qQ=="
+      "salt": "AAY111bbXEmaxboyF9IKcw==",
+      "iv": "Eix9EBdu3ScsDJwY",
+      "ciphertext": "VcJtM32HbIldfNwoxl2aQoAef53dN5MWzeMCdKy3EE627A2vjaEPrqOWlZKoaEZzbViHbV4WJgoh4ITC1ekEpV0BEhkgcQ=="
     },
     {
       "id": 16,
       "unlocksId": 17,
-      "salt": "e8u20T5YciyOF1mSFR/jiA==",
-      "iv": "C81q4Qy8F1VajCyi",
-      "ciphertext": "faoMSks9hlbwFAwFxGiqwRuyiTXrR3+fL3rl1UrMlAMEJssOMBx6dvOW1lZj2MZU5DV4mCWXC0jabhxjCjGtpts1oFw="
+      "salt": "6+iarjQ2StL+I563bduT+Q==",
+      "iv": "O4nSYJGxxDjY9HCp",
+      "ciphertext": "YhNzcoIg1LPYG/+2xtXOx/KFWLkv0vLnbFwM/caEzlozsy5suMWvQ4TnMki/sFYS6JaQEPPBkz2qFFaWll7ZW43sFVs="
     },
     {
       "id": 17,
       "unlocksId": 18,
-      "salt": "ejyEjCACtXmHJC0Es/O04Q==",
-      "iv": "A30ZaJEV6RSx/j4d",
-      "ciphertext": "+UmtJ3IKf56TUjOADN8H7oyDA47VHS8ZhDfQ3tlSHJwcqHUtjpWXB8Jy0dksg1ksI6XzxojpBe0TZr9R378M"
+      "salt": "mI2eHi7g1hPmFFfDIJhVHw==",
+      "iv": "8cI/o/8iTtiO6gDd",
+      "ciphertext": "2ewR+ShC1lbwNTb08WA93wN/NlyfKDeP12Q/a489T+bYDosvw5+mbgLwgz9eN7+fkVoSeyoaAvCKmw/SDlnu"
     },
     {
       "id": 18,
       "unlocksId": 19,
-      "salt": "T9m3KhKWK9b+IG4x+lMckg==",
-      "iv": "S5rdqWSeca4AURE4",
-      "ciphertext": "qqkMfIVcRrYeSu+xlte5Ycom8f9gCgRTGZxuWoHIh+tyPvvc0A7Sd002QJfgSwG/2P1Q9/Ti4nvZx8riEw=="
+      "salt": "lLHO0P+Ojdfr3Atmrnfeew==",
+      "iv": "Jm7sg8BxbvVRKrjk",
+      "ciphertext": "N7ls/Xh/MOAkTGEuB+RokQPWSELXhZK7V8XF5/mFwOuzhsOyv5/I7HFJEUOuG4t7H8no51chXNAfU1T2LA=="
     },
     {
       "id": 19,
       "unlocksId": "finale",
-      "salt": "OdYFPscSRk34ldMtBy2t+Q==",
-      "iv": "/8KAI4+NOLtJ09Cq",
-      "ciphertext": "W8od94kufJtL0PMF8bVYz3l5WqMfUUTZ1zvlccrQuFOJgHQMCeAMR01npmojI/F69YA7pWaR3O6v68m6cagmVgobusad"
+      "salt": "gcWsJgeL8fXVkZkxpaUixQ==",
+      "iv": "o3vVqCmJ4iAmqhzg",
+      "ciphertext": "d1FNX2b6xKra0sGzQe8OQ8BPkDnueCIhHfTLUZGHUSV6NeQ1Rpme7vOJzNqnmbgLrrP6FjXcyVtflKcVj5GJv+d9OLfB"
     }
   ]
 }
