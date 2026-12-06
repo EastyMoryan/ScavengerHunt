@@ -4,6 +4,9 @@ const TRACKED_KEY = "scavenger-hunt-tracked-v1";
 const FINALE_ID = "finale";
 const HINT_STEP_MS = 30 * 60 * 1000;
 const HINT_CHECK_MS = 30 * 1000;
+/** Clue 2 text players saw before the rewrite. Used once to ask those players to re-enter clue 1. */
+const CLUE_2_OLD_TEXT =
+  "https://docs.google.com/document/d/1p3F_L5KSYL7hHPQgriQHi-3QFCBFnlWKncWTd6j4srs/edit?usp=sharing";
 let clueCount = 0;
 
 const listEl = document.getElementById("clue-list");
@@ -251,6 +254,13 @@ function setFeedback(el, message, ok = false) {
   el.classList.toggle("is-ok", ok);
 }
 
+/** True when this player saw the old clue 2 text and hasn't solved clue 2 yet. */
+function needsClue2Refresh() {
+  return (
+    progress.texts.get(2) === CLUE_2_OLD_TEXT && !progress.codesUsed.has(2)
+  );
+}
+
 function applyCardState(id) {
   const node = cardNodes.get(id);
   if (!node) return;
@@ -301,6 +311,11 @@ function applyCardState(id) {
     status.textContent = "Unlocked";
   } else {
     status.textContent = "Locked";
+  }
+
+  const refreshNote = node.querySelector(".clue-refresh-note");
+  if (refreshNote) {
+    refreshNote.hidden = !(needsClue2Refresh() && !codeUsed);
   }
 
   applyHintState(id);
@@ -389,6 +404,15 @@ function renderClue(id) {
   const form = node.querySelector(".clue-form");
   const input = form.querySelector(".code-input");
   const feedback = node.querySelector(".clue-feedback");
+
+  if (id === 1) {
+    const refreshNote = document.createElement("p");
+    refreshNote.className = "clue-refresh-note";
+    refreshNote.hidden = true;
+    refreshNote.textContent =
+      "Re-enter this code to refresh clue #2. Your progress is kept.";
+    node.querySelector(".clue-text").after(refreshNote);
+  }
 
   if (id === clueCount) {
     const finaleEl = document.createElement("p");
@@ -516,6 +540,10 @@ async function init() {
 
     if (data.startingClue && !progress.texts.has(1)) {
       progress.texts.set(1, String(data.startingClue));
+    }
+    // One-time: players who saw the old clue 2 must re-enter clue 1 to get the new text.
+    if (needsClue2Refresh()) {
+      progress.codesUsed.delete(1);
     }
     ensureUnlockTimes();
     saveProgress();

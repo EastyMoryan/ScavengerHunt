@@ -372,6 +372,13 @@ main {
   background: rgba(0, 0, 0, 0.2);
 }
 
+.clue-refresh-note {
+  margin: 0.6rem 0 0;
+  color: var(--pine);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
 .clue-hints {
   margin-top: 0.75rem;
 }
