@@ -2,7 +2,7 @@ const STORAGE_KEY = "scavenger-hunt-progress-v2";
 const SESSION_KEY = "scavenger-hunt-session-v1";
 const TRACKED_KEY = "scavenger-hunt-tracked-v1";
 const FINALE_ID = "finale";
-const HINT_STEP_MS = 30 * 60 * 1000;
+const HINT_STEP_MS = 20 * 60 * 1000;
 const HINT_CHECK_MS = 30 * 1000;
 /** Clue 2 text players saw before the rewrite. Used once to ask those players to re-enter clue 1. */
 const CLUE_2_OLD_TEXT =
