@@ -101,7 +101,7 @@ for (const clue of source.clues) {
   byId.set(clue.id, clue);
 }
 
-/** Hints are shown in order; hint i opens i × 30 minutes after the clue unlocks. */
+/** Hints are shown in order; hint i opens i × 10 minutes after the clue unlocks. */
 const hints = {};
 for (const clue of source.clues) {
   const list = (clue.hints ?? [])
